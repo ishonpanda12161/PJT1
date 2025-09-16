@@ -1,0 +1,32 @@
+What is NAS (Neural Architecture Search)?
+
+Goal: Automatically discover a good neural network architecture for your task/dataset instead of hand-designing it.
+How it works:
+Define a search space (e.g., types of CNN cells, transformer blocks, connections, kernel sizes).
+Use a search strategy to pick/optimize architectures:
+Reinforcement learning or evolutionary methods (classic, but compute-heavy).
+Gradient-based methods like DARTS/ENAS (faster; learn “architecture weights” jointly with model weights).
+AutoML tools (e.g., AutoKeras) that handle the search and training for you.
+Train/evaluate candidates on a validation set and select the best.
+What you optimize: Usually validation accuracy, but you can also constrain or jointly optimize params/FLOPs/latency to keep models efficient (e.g., <20M params).
+Why use it: Saves manual trial-and-error, can find strong, efficient architectures tailored to your dataset.
+What is IMPACTX (attribution-guided training)?
+
+Goal: Make models not just accurate, but also focus on the right visual evidence (improve interpretability and reduce reliance on spurious cues).
+Basic idea:
+Compute saliency/attribution maps during training (e.g., Grad-CAM, Integrated Gradients).
+Add an auxiliary loss that encourages these maps to align with discriminative regions (be compact, class-specific, and consistent).
+Total loss = classification loss (CrossEntropy) + lambda × attribution-guidance loss.
+Why use it:
+Improves explanation quality (clearer heatmaps).
+Can improve robustness/generalization by discouraging shortcuts (e.g., background biases).
+Trade-offs: Extra compute (backprop for attributions), need to choose an attribution method and a sensible weight (lambda), and stabilize training.
+Why combine NAS + IMPACTX?
+
+NAS finds architectures that fit your dataset and constraints.
+IMPACTX shapes how those architectures “use” features, nudging attention toward correct regions.
+In practice, you:
+Run NAS, pick top architectures based on validation accuracy/size limits.
+Train each baseline (plain loss).
+Train each with IMPACTX (plain + attribution loss).
+Compare accuracy, precision/recall/F1, training cost, and interpretability (Grad-CAM/IG heatmaps).

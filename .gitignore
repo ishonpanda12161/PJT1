@@ -1,0 +1,13 @@
+# Ignore result and seedling datasets
+result/
+seedling/
+result*
+seedling*
+
+# Ignore IMPACTX paper
+IMPACTX_Paper.pdf
+
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
